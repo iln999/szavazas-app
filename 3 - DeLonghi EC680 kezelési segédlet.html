@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otthoni Kisokos</title>
+    <style>
+        :root {
+            --text-color: #2c3e50;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            
+            /* Fő részek tavaszi/pasztell színei */
+            --principles-bg: #f0fdf4; /* mentazöld */
+            --principles-border: #bbf7d0;
+            --principles-text: #166534;
+            
+            --cabinet-bg: #f0f9ff; /* égkék */
+            --cabinet-border: #bae6fd;
+            --cabinet-text: #075985;
+
+            --coffee-bg: #fdfbf7; /* tejeskávé */
+            --coffee-border: #e6d5c3;
+            --coffee-text: #5c4b3a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.4;
+            margin: 0;
+            padding: 8px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* Nagy csoportok blokkjai */
+        .main-group {
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 5px solid transparent;
+            overflow: hidden;
+        }
+
+        .principles { background-color: var(--principles-bg); border-color: var(--principles-border); color: var(--principles-text); }
+        .cabinet { background-color: var(--cabinet-bg); border-color: var(--cabinet-border); color: var(--cabinet-text); }
+        .coffee { background-color: var(--coffee-bg); border-color: var(--coffee-border); color: var(--coffee-text); }
+
+        /* Fő lenyitható elemek */
+        details.main-details {
+            background: rgba(255, 255, 255, 0.4);
+            margin: 2px 0;
+        }
+        
+        details.main-details[open] {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        details.main-details > summary {
+            font-weight: bold;
+            padding: 12px;
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .content {
+            padding: 0 12px 12px 12px;
+        }
+
+        /* Második szintű lenyitható elemek */
+        details.sub-details {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        details.sub-details[open] {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            border-color: rgba(0,0,0,0.1);
+        }
+        
+        details.sub-details > summary {
+            font-size: 0.9rem;
+            padding: 10px;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+        }
+
+        .sub-content {
+            padding: 0 12px 10px 12px;
+            font-size: 0.85rem;
+            color: var(--text-color);
+        }
+
+        .sub-title {
+            font-weight: bold;
+            display: block;
+            margin-top: 6px;
+            margin-bottom: 2px;
+            color: #1e293b;
+        }
+
+        /* Bullet listák */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 8px 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 4px;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            font-weight: bold;
+            color: #94a3b8;
+        }
+
+        /* Beágyazott listák */
+        ul ul {
+            margin-top: 4px;
+            margin-bottom: 6px;
+            padding-left: 12px;
+        }
+
+        ul ul li::before {
+            content: "◦";
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            left: 2px;
+        }
+
+        .danger-text {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 4px; }
+            .container { padding: 10px; }
+            details.main-details > summary { font-size: 0.95rem; padding: 12px 10px; }
+            details.sub-details > summary { font-size: 0.88rem; padding: 10px; }
+            .sub-content { font-size: 0.82rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Otthoni Kisokos</h1>
+
+        
+<div class="main-group coffee">
+            <details class="main-details">
+                <summary>3. De'Longhi EC680 kezelési segédlet</summary>
+                <div class="content">
+
+                    <details class="sub-details">
+                        <summary>Rövid összefoglaló a beállítási lehetőségekről</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Programozási menüből elérhető funkciók</strong> (a Gőz gomb 10 másodperces nyomva tartásával):
+                                    <ul>
+                                        <li>Kávé hőmérsékletének módosítása</li>
+                                        <li>Helyi vízkeménység megadása</li>
+                                        <li>Automatikus kikapcsolási időzítés (készenléti állapot)</li>
+                                        <li>Gyári alaphelyzet visszaállítása (Reset)</li>
+                                        <li>Automata vízkőoldó program indítása</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Menün kívüli közvetlen beállítás:</strong>
+                                    <ul>
+                                        <li>Csészénkénti kávémennyiség testreszabása (a kívánt kávégomb hosszú nyomva tartásával)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>A Programozási menü közös indítása</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li>Biztosítsd, hogy a gép be legyen kapcsolva és üzemkész állapotban legyen.</li>
+                                <li>Tartsd lenyomva a Gőz gombot pontosan 10 másodpercig.</li>
+                                <li>Figyeld, amíg a három gomb (Egy csésze, Két csésze, Gőz) egymást követve villogni kezd.</li>
+                                <li>Válaszd ki a kívánt menüpontot az alábbiak szerint (15 másodperc tétlenség után a gép automatikusan kilép).</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>1. Kávé hőmérsékletének beállítása</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li>Lépj be a közös Programozási menübe.</li>
+                                <li>Nyomd meg egyszer az Egy csésze gombot a funkció kiválasztásához.</li>
+                                <li>Nyomd meg a kívánt szinthez tartozó gombot:
+                                    <ul>
+                                        <li>Egy csésze gomb = Alacsony hőmérséklet</li>
+                                        <li>Két csésze gomb = Közepes hőmérséklet</li>
+                                        <li>Gőz gomb = Magas hőmérséklet</li>
+                                    </ul>
+                                </li>
+                                <li>A kiválasztott gomb villogása jelzi a sikeres mentést, majd a gép kilép a menüből.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>2. Vízkeménység igazítása</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li>Lépj be a közös Programozási menübe.</li>
+                                <li>Nyomd meg egyszer a Két csésze gombot a funkció kiválasztásához.</li>
+                                <li>Nyomd meg a helyi víznek megfelelő gombot:
+                                    <ul>
+                                        <li>Egy csésze gomb = Lágy víz</li>
+                                        <li>Két csésze gomb = Közepes víz</li>
+                                        <li>Gőz gomb = Kemény víz</li>
+                                    </ul>
+                                </li>
+                                <li>A gomb villanása megerősíti a mentést, a gép automatikusan alaphelyzetbe áll.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>3. Automatikus kikapcsolás (Stand-by)</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li>Lépj be a közös Programozási menübe.</li>
+                                <li>Nyomd meg egyszer a Gőz gombot a funkció kiválasztásához.</li>
+                                <li>Nyomd meg az időzítéshez tartozó gombot:
+                                    <ul>
+                                        <li>Egy csésze gomb = 9 perc üzemidő</li>
+                                        <li>Két csésze gomb = 30 perc üzemidő</li>
+                                        <li>Gőz gomb = 3 óra üzemidő</li>
+                                    </ul>
+                                </li>
+                                <li>A villogó visszajelzés után a beállítás élesedik.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>4. Gyári értékek visszaállítása (Reset)</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li>Lépj be a közös Programozási menübe.</li>
+                                <li>Fordítsd el a jobb oldali gőztárcsát a nyitott (gőz/forró víz) pozícióba.</li>
+                                <li>Nyomd meg az Egy csésze gombot.</li>
+                                <li>Ellenőrizd, hogy a három jelzőfény egyszerre villan-e fel (ez igazolja az alaphelyzetet).</li>
+                                <li>Teker vissza a gőztárcsát a zárt (O) pozícióba.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>5. Automata vízkőoldó program futtatása</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li>Készítsd elő a készüléket:
+                                    <ul>
+                                        <li>Ürítsd ki teljesen a víztartályt és vedd ki belőle a vízlágyító szűrőt.</li>
+                                        <li>Öntsd bele a vízkőoldó folyadékot, majd hígítsd fel tiszta vízzel a csomagolás szerinti arányban.</li>
+                                        <li>A karos szűrőtartót ne helyezd fel a gépre.</li>
+                                        <li>Tegyél egy tágas edényt a tejhabosító (gőzölő) cső alá.</li>
+                                    </ul>
+                                </li>
+                                <li>Indítsd el a tisztítást:
+                                    <ul>
+                                        <li>Lépj be a közös Programozási menübe (Gőz gomb 10 másodpercig).</li>
+                                        <li>Fordítsd el a gőztárcsát teljesen nyitott állásba.</li>
+                                        <li>Nyomd meg a Gőz gombot a program elindításához.</li>
+                                    </ul>
+                                </li>
+                                <li>Kövesd a folyamatot:
+                                    <ul>
+                                        <li>A gép szakaszosan, automatikus szünetekkel üríti ki a maró folyadékot a tartályból.</li>
+                                        <li>Várd meg, amíg a folyamat leáll, és a Gőz gomb narancssárga fénye villogni kezd.</li>
+                                    </ul>
+                                </li>
+                                <li>Végezd el az öblítést:
+                                    <ul>
+                                        <li>Ürítsd ki a gőzcső alatti edényt, majd tedd vissza.</li>
+                                        <li>Vedd ki a víztartályt, alaposan öblítsd ki, majd töltsd fel tiszta vízzel a MAX jelzésig.</li>
+                                        <li>Nyomd meg a Gőz gombot a tiszta vizes átmosás elindításához.</li>
+                                        <li>A teljes biztonság érdekében ismételd meg ezt a tiszta vizes öblítést még egyszer (összesen két teljes tartály vízzel).</li>
+                                    </ul>
+                                </li>
+                                <li>Zárd le a folyamatot:
+                                    <ul>
+                                        <li>A legutolsó öblítés után fordítsd vissza a gőztárcsát a zárt (O) állásba.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>6. Kávémennyiség programozása (Menün kívül)</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li>Helyezd el a kedvenc csészédet a kávékifolyó alá.</li>
+                                <li>Tartsd folyamatosan lenyomva azt a gombot (Egy csésze vagy Két csésze), amelyet át szeretnél programozni.</li>
+                                <li>Figyeld a csészét, miközben a gép elindítja a főzést.</li>
+                                <li>Engedd el a gombot pontosan abban a pillanatban, amikor a kávé szintje elérte a kívánt mennyiséget.</li>
+                                <li>A gép ekkor megszakítja a leadást, és ezt a térfogatot menti el alapértelmezettként a következő használatokhoz.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+        </div>
+
+    </div>
+</body>
+</html>

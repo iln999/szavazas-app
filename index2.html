@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Firestore Szavazás</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9; }
+        .box { background: white; padding: 30px; display: inline-block; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button { font-size: 18px; padding: 10px 20px; margin: 10px; cursor: pointer; border: none; border-radius: 5px; background: #007bff; color: white; transition: 0.2s; }
+        button:hover { background: #0056b3; }
+        .eredmeny { font-size: 20px; font-weight: bold; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Melyik a jobb közlekedési eszköz?</h2>
+        
+        <button id="btn-auto">🚗 Autó</button>
+        <button id="btn-motor">🏍️ Motor</button>
+
+        <div class="eredmeny">
+            <p>Autó szavazatok: <span id="voks-auto">0</span></p>
+            <p>Motor szavazatok: <span id="voks-motor">0</span></p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK-k beágyazása (Moduláris verzió) -->
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getFirestore, doc, onSnapshot, updateDoc, increment } from "https://gstatic.com";
+
+        // Töltsd ki a saját Firebase projekt bázis adataiddal!
+
+		const firebaseConfig = {
+		  apiKey: "AIzaSyBNNNhIj8aSARpqpnkNcJRswWFygxLLZ8Y",
+		  authDomain: "szavazas-16363.firebaseapp.com",
+		  projectId: "szavazas-16363",
+		  storageBucket: "szavazas-16363.firebasestorage.app",
+		  messagingSenderId: "725693482796",
+		  appId: "1:725693482796:web:08515f1cdd4401c8d70e89",
+		  measurementId: "G-7PH02RLPSD"
+		};
+
+        // Firebase és Firestore inicializálása
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Hivatkozás az adatbázis dokumentumra (Gyűjtemény: szavazas, Dokumentum: opciok)
+        const szavazasDocRef = doc(db, "szavazas", "opciok");
+
+        // 1. ÉLŐ KÖVETÉS (Real-time listener)
+        // Ez a függvény azonnal lefut, ha az adatbázisban változik valami (akár egy másik felhasználó miatt is)
+        onSnapshot(szavazasDocRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const adatok = docSnap.data();
+                document.getElementById("voks-auto").innerText = adatok.auto || 0;
+                document.getElementById("voks-motor").innerText = adatok.motor || 0;
+            } else {
+                console.log("A dokumentum nem létezik!");
+            }
+        });
+
+        // 2. SZAVAZAT LEADÁSA (Írás az adatbázisba)
+        // Az increment(1) egy atomi művelet: biztonságosan növeli az értéket 1-gyel, elkerülve az ütközéseket
+        document.getElementById("btn-auto").addEventListener("click", async () => {
+            await updateDoc(szavazasDocRef, {
+                auto: increment(1)
+            });
+        });
+
+        document.getElementById("btn-motor").addEventListener("click", async () => {
+            await updateDoc(szavazasDocRef, {
+                motor: increment(1)
+            });
+        });
+    </script>
+</body>
+</html>

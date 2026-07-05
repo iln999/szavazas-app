@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otthoni Kisokos</title>
+    <style>
+        :root {
+            --text-color: #2c3e50;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            
+            /* Fő részek tavaszi/pasztell színei */
+            --principles-bg: #f0fdf4; /* mentazöld */
+            --principles-border: #bbf7d0;
+            --principles-text: #166534;
+            
+            --cabinet-bg: #f0f9ff; /* égkék */
+            --cabinet-border: #bae6fd;
+            --cabinet-text: #075985;
+
+            --coffee-bg: #fdfbf7; /* tejeskávé */
+            --coffee-border: #e6d5c3;
+            --coffee-text: #5c4b3a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.4;
+            margin: 0;
+            padding: 8px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* Nagy csoportok blokkjai */
+        .main-group {
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 5px solid transparent;
+            overflow: hidden;
+        }
+
+        .principles { background-color: var(--principles-bg); border-color: var(--principles-border); color: var(--principles-text); }
+        .cabinet { background-color: var(--cabinet-bg); border-color: var(--cabinet-border); color: var(--cabinet-text); }
+        .coffee { background-color: var(--coffee-bg); border-color: var(--coffee-border); color: var(--coffee-text); }
+
+        /* Fő lenyitható elemek */
+        details.main-details {
+            background: rgba(255, 255, 255, 0.4);
+            margin: 2px 0;
+        }
+        
+        details.main-details[open] {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        details.main-details > summary {
+            font-weight: bold;
+            padding: 12px;
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .content {
+            padding: 0 12px 12px 12px;
+        }
+
+        /* Második szintű lenyitható elemek */
+        details.sub-details {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        details.sub-details[open] {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            border-color: rgba(0,0,0,0.1);
+        }
+        
+        details.sub-details > summary {
+            font-size: 0.9rem;
+            padding: 10px;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+        }
+
+        .sub-content {
+            padding: 0 12px 10px 12px;
+            font-size: 0.85rem;
+            color: var(--text-color);
+        }
+
+        .sub-title {
+            font-weight: bold;
+            display: block;
+            margin-top: 6px;
+            margin-bottom: 2px;
+            color: #1e293b;
+        }
+
+        /* Bullet listák */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 8px 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 4px;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            font-weight: bold;
+            color: #94a3b8;
+        }
+
+        /* Beágyazott listák */
+        ul ul {
+            margin-top: 4px;
+            margin-bottom: 6px;
+            padding-left: 12px;
+        }
+
+        ul ul li::before {
+            content: "◦";
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            left: 2px;
+        }
+
+        .danger-text {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 4px; }
+            .container { padding: 10px; }
+            details.main-details > summary { font-size: 0.95rem; padding: 12px 10px; }
+            details.sub-details > summary { font-size: 0.88rem; padding: 10px; }
+            .sub-content { font-size: 0.82rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Otthoni Kisokos</h1>
+
+                <!-- Dinamikusan betöltött szekciók -->
+        <div id="dynamic-content"></div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const fetch_files = ['1 - Tisztítási elvek.html', '2 - Otthoni Vegyszertár (A-Z).html', '3 - DeLonghi EC680 kezelési segédlet.html'];
+        const target_container = document.getElementById('dynamic-content');
+        
+        Promise.all(fetch_files.map(file_item => fetch(file_item).then(response_obj => {
+            if(!response_obj.ok) throw new Error('Hálózati hiba: ' + response_obj.status);
+            return response_obj.text();
+        })))
+        .then(html_strings => {
+            html_strings.forEach(html_str => {
+                const dom_parser = new DOMParser();
+                const parsed_doc = dom_parser.parseFromString(html_str, 'text/html');
+                const main_group_div = parsed_doc.querySelector('.main-group');
+                if(main_group_div) {
+                    target_container.appendChild(main_group_div);
+                }
+            });
+        })
+        .catch(error_obj => {
+            target_container.innerHTML = '<p style="color:#b91c1c; font-weight:bold; padding: 15px; border: 1px solid #fca5a5; border-radius: 8px; background: #fef2f2;">Hiba a fájlok betöltésekor! Ha a HTML fájlt közvetlenül a fájlrendszerből (file://) nyitottad meg, a böngésző CORS házirendje blokkolja a többi fájl beolvasását.<br><br>Megoldás: Futtass egy lokális webszervert a mappában (pl. <code>python -m http.server</code>) és nyisd meg a localhost:8000 címet a böngészőben.</p>';
+        });
+    });
+    </script>
+
+    </div>
+</body>
+</html>

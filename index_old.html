@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Családi Vegyszer Kisokos</title>
+    <style>
+        :root {
+            --text-color: #2c3e50;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            
+            /* Két fő rész tavaszi pasztell színei */
+            --principles-bg: #f0fdf4; /* lágy mentazöld */
+            --principles-border: #bbf7d0;
+            --principles-text: #166534;
+            
+            --cabinet-bg: #f0f9ff; /* lágy égkék */
+            --cabinet-border: #bae6fd;
+            --cabinet-text: #075985;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.4;
+            margin: 0;
+            padding: 8px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+
+        /* Nagy csoportok blokkjai */
+        .main-group {
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 5px solid transparent;
+            overflow: hidden;
+        }
+
+        .principles { background-color: var(--principles-bg); border-color: var(--principles-border); color: var(--principles-text); }
+        .cabinet { background-color: var(--cabinet-bg); border-color: var(--cabinet-border); color: var(--cabinet-text); }
+
+        /* Fő lenyitható elemek */
+        details.main-details {
+            background: rgba(255, 255, 255, 0.4);
+            margin: 2px 0;
+        }
+        
+        details.main-details[open] {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        details.main-details > summary {
+            font-weight: bold;
+            padding: 12px;
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .content {
+            padding: 0 12px 12px 12px;
+        }
+
+        /* Második szintű lenyitható elemek (most már tényleg details taggel!) */
+        details.sub-details {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        details.sub-details[open] {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            border-color: rgba(0,0,0,0.1);
+        }
+        
+        details.sub-details > summary {
+            font-size: 0.9rem;
+            padding: 10px;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+        }
+
+        .sub-content {
+            padding: 0 12px 10px 12px;
+            font-size: 0.85rem;
+            color: var(--text-color);
+        }
+
+        .sub-title {
+            font-weight: bold;
+            display: block;
+            margin-top: 6px;
+            margin-bottom: 2px;
+            color: #1e293b;
+        }
+
+        /* Bullet listák */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 8px 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 3px;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            font-weight: bold;
+            color: #cbd5e1;
+        }
+
+        .danger-text {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 4px; }
+            .container { padding: 10px; }
+            details.main-details > summary { font-size: 0.9rem; padding: 10px; }
+            details.sub-details > summary { font-size: 0.85rem; padding: 8px 10px; }
+            .sub-content { font-size: 0.82rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Családi Vegyszer Kisokos</h1>
+
+        <!-- 1. FŐ RÉSZ: TISZTÍTÁSI ELVEK -->
+        <div class="main-group principles">
+            <details class="main-details">
+                <summary>1. Tisztítási elvek</summary>
+                <div class="content">
+
+                    <details class="sub-details">
+                        <summary>Sav vagy lúg</summary>
+                        <div class="sub-content">
+                            <span class="sub-title">Savak (pH &lt; 7) – Ásványi szennyeződésekre</span>
+                            <ul>
+                                <li><strong>Mit old:</strong> Vízkő, vizeletkő, rozsda, szappanlerakódás.</li>
+                                <li><strong>Alkalmazás:</strong> Csapok, kád, zuhany, WC belső, kávéfőző belső áramkörei.</li>
+                                <li><strong class="danger-text">TILOS:</strong> Márvány, mészkő, gránit, bazalt és zománcozott felületek (marandóan bemattítja).</li>
+                            </ul>
+                            <span class="sub-title">Lúgok (pH &gt; 7) – Szerves szennyeződésekre</span>
+                            <ul>
+                                <li><strong>Mit old:</strong> Zsír, olaj, fehérje, rásült ételmaradékok, korom.</li>
+                                <li><strong>Alkalmazás:</strong> Sütő, tűzhely, elszívó fém zsírszűrője, eldugult lefolyók.</li>
+                                <li><strong class="danger-text">TILOS:</strong> Alumínium felületek (feketére marja és roncsolja).</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Oldás vagy súrolás</summary>
+                        <div class="sub-content">
+                            <span class="sub-title">Kémiai oldás</span>
+                            <ul>
+                                <li><strong>Mikor:</strong> Ha a szennyeződés kémiailag bontható (tiszta zsír vagy tiszta vízkő).</li>
+                                <li><strong>Előny:</strong> Fizikailag kíméli és nem karcolja meg a kényes felületeket.</li>
+                                <li><strong>Módszer:</strong> Vegyszert felvinni, hatóidőt kivárni, dörzsölés nélkül letörölni.</li>
+                            </ul>
+                            <span class="sub-title">Mechanikai súrolás</span>
+                            <ul>
+                                <li><strong>Mikor:</strong> Ha a kosz nem oldható, vagy vastag, rásült réteget képez (odaégett étel, fúgákba ült kosz).</li>
+                                <li><strong class="danger-text">Súrolni TILOS:</strong> Teflon edények, üvegkerámia főzőlap, krómozott csaptelepek, fényes műanyagok.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Fertőtlenítés klórral vagy klór nélkül</summary>
+                        <div class="sub-content">
+                            <span class="sub-title">Klóros fertőtlenítés (Nátrium-hipoklorit)</span>
+                            <ul>
+                                <li><strong>Mikor:</strong> Penészgomba végleges kiirtása, WC-csésze, fehér pamutruhák fehérítése.</li>
+                                <li><strong class="danger-text">TILOS:</strong> Színes ruhák (foltot hagy), selyem, gyapjú, fémek.</li>
+                                <li><strong class="danger-text">ÉLETVESZÉLY:</strong> Savas szerrel (ecet, vízkőoldó, citromsav) keverni szigorúan tilos, mert mérgező klórgáz szabadul fel!</li>
+                            </ul>
+                            <span class="sub-title">Klórmentes fertőtlenítés</span>
+                            <ul>
+                                <li><strong>Mikor:</strong> Színes textilek (sportruhák), konyhai pultok (élelmiszer-biztonság), hűtőbelső, telefonok, játékok.</li>
+                                <li><strong>Előny:</strong> Nem szív ki színeket, nincs szúrós szag, nem korrodálja a fémeket.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+        </div>
+
+        <!-- 2. FŐ RÉSZ: OTTHONI VEGYSZERTÁR -->
+        <div class="main-group cabinet">
+            <details class="main-details">
+                <summary>2. Otthoni Vegyszertár (A-Z)</summary>
+                <div class="content">
+
+                    <details class="sub-details">
+                        <summary>Domestos</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> WC-csésze fertőtlenítés, makacs penész, lefolyók szagtalanítása. Sűrű, jól tapad.</li>
+                                <li><strong>Ellenjavallat:</strong> Színes textília, fémek. Savval keverni szigorúan tilos!</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Citromsav</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Kávéfőző, vízforraló, csaptelep perlátorok vízkőtlenítése, mosógép karbantartás.</li>
+                                <li><strong>Ellenjavallat:</strong> Márvány, mészkő felületek. Klórral keverni tilos!</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Hypo</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Fehér pamut áztatás, fertőző betegség utáni nagy felületű felmosás (hígítva).</li>
+                                <li><strong>Ellenjavallat:</strong> Színes ruha, gyapjú, selyem, fém felületek.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Kőfelmosó</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Járólapok, csempék napi vagy heti rutin jellegű, foltmentes tisztítása.</li>
+                                <li><strong>Ellenjavallat:</strong> Erős zsíros lerakódásokra vagy vízkőre önmagában hatástalan.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Fertőtlenítő öblítő adalék</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Alacsony hőfokú mosásnál sportruhák, alsóneműk gombátlanítása. Színes ruhákhoz is biztonságos.</li>
+                                <li><strong>Ellenjavallat:</strong> Tisztító hatása nincs, kizárólag fertőtlenít.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Savo</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Fugák, szilikon tömítések feketepenészének gyors, érintésmentes lemarása.</li>
+                                <li><strong>Ellenjavallat:</strong> Színes fal, tapéta, textíliák. Maszk és intenzív szellőztetés kötelező!</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Fertőtlenítő mosószer adalék</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Erősen szennyezett, baktériumos ruhák mélytisztításának támogatása a mosási ciklusban.</li>
+                                <li><strong>Ellenjavallat:</strong> Kényes fehérje alapú anyagoknál (selyem, gyapjú) kerülendő.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Sanytol univerzális spray</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Konyhapult, asztal, kilincs, hűtőbelső gyors, élelmiszer-biztonságos napi fertőtlenítése.</li>
+                                <li><strong>Ellenjavallat:</strong> Ráégett, polimerizálódott zsírra és vastag vízkőre hatástalan.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>CIF súrolókrém</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Zománckád, rozsdamentes mosogató, kerámia főzőlap rászáradt ételmaradékainak kíméletes csiszolása.</li>
+                                <li><strong>Ellenjavallat:</strong> Fényes műanyagok, akrilkádak, lakkozott felületek (idővel bemattítja).</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="sub-details">
+                        <summary>Bang hideg zsíroldó</summary>
+                        <div class="sub-content">
+                            <ul>
+                                <li><strong>Javallat:</strong> Sütő belső tere, grillrácsok, elszívó fém szűrőinek agresszív zsírtalanítása.</li>
+                                <li><strong>Ellenjavallat:</strong> <strong class="danger-text">Alumíniumra szigorúan TILOS!</strong> Védőkesztyű használata kötelező.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+        </div>
+
+    </div>
+
+</body>
+</html>
